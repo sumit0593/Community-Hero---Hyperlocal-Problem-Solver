@@ -119,6 +119,7 @@ export default function MapComponent({ center, zoom = 13 }: IMapProps) {
 
   useEffect(() => {
     if (viewportBounds) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchIssues(viewportBounds)
     }
   }, [viewportBounds])

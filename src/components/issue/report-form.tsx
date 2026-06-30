@@ -126,9 +126,10 @@ export default function ReportForm() {
       // Step C: Set public url in react-hook-form state
       setValue("mediaUrl", publicUrl)
       console.log(`[ReportForm] Media uploaded successfully: ${publicUrl}`)
-    } catch (err: any) {
-      console.error("Upload error:", err)
-      setErrorMsg(err.message || "Failed to upload image. Please try again.")
+    } catch (err) {
+      const error = err as Error
+      console.error("Upload error:", error)
+      setErrorMsg(error.message || "Failed to upload image. Please try again.")
     } finally {
       setUploading(false)
     }
@@ -155,8 +156,9 @@ export default function ReportForm() {
       setTimeout(() => {
         router.push("/dashboard")
       }, 2000)
-    } catch (err: any) {
-      setErrorMsg(err.message || "An unexpected error occurred during submission.")
+    } catch (err) {
+      const error = err as Error
+      setErrorMsg(error.message || "An unexpected error occurred during submission.")
     } finally {
       setSubmitting(false)
     }
@@ -300,7 +302,7 @@ export default function ReportForm() {
               <div className="grid gap-2">
                 <Label htmlFor="manualCategory" className="text-xs font-bold text-neutral-300">Category</Label>
                 <Select
-                  onValueChange={(val) => setValue("manualCategory", val as any)}
+                  onValueChange={(val) => setValue("manualCategory", val as "ROADS" | "SANITATION" | "SAFETY" | "UTILITIES" | "PARKS")}
                   defaultValue={watch("manualCategory")}
                 >
                   <SelectTrigger className="border-neutral-800 bg-neutral-900 text-white">

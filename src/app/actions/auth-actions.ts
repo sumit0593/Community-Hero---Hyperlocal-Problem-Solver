@@ -11,7 +11,7 @@ export async function signInWithGoogle() {
   await signIn("google", { redirectTo: "/dashboard" })
 }
 
-export async function signInWithCredentials(prevState: any, formData: FormData) {
+export async function signInWithCredentials(prevState: unknown, formData: FormData) {
   const email = formData.get("email") as string
   const role = formData.get("role") as string
 
