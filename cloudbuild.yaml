@@ -26,7 +26,7 @@ steps:
       '--add-cloudsql-instances', '$PROJECT_ID:us-central1:community-hero-db',
       # Link environment variables dynamically to Secret Manager secrets at container startup
       '--set-secrets', 'DATABASE_URL=DATABASE_URL:latest,NEXTAUTH_SECRET=NEXTAUTH_SECRET:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest',
-      '--set-env-vars', 'NEXTPUBLIC_APP_URL=https://communityhero.city'
+      '--set-env-vars', 'NEXTPUBLIC_APP_URL=https://community-hero-wlanslf4ba-uc.a.run.app,AUTH_TRUST_HOST=true'
     ]
 
 images:
