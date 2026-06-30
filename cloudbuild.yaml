@@ -1,0 +1,40 @@
+steps:
+  # 1. Build the container image using the Dockerfile
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-t', '$_AR_REGION-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/community-hero:$COMMIT_SHA',
+      '.'
+    ]
+
+  # 2. Push the container image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'push',
+      '$_AR_REGION-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/community-hero:$COMMIT_SHA'
+    ]
+
+  # 3. Deploy the container image to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args: [
+      'run', 'deploy', 'community-hero',
+      '--image', '$_AR_REGION-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/community-hero:$COMMIT_SHA',
+      '--region', '$_RUN_REGION',
+      '--platform', 'managed',
+      '--allow-unauthenticated',
+      # Link environment variables dynamically to Secret Manager secrets at container startup
+      '--set-secrets', 'DATABASE_URL=DATABASE_URL:latest,NEXTAUTH_SECRET=NEXTAUTH_SECRET:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest',
+      '--set-env-vars', 'NEXTPUBLIC_APP_URL=https://communityhero.city'
+    ]
+
+images:
+  - '$_AR_REGION-docker.pkg.dev/$PROJECT_ID/$_AR_REPO/community-hero:$COMMIT_SHA'
+
+substitutions:
+  _AR_REGION: 'us-central1'
+  _RUN_REGION: 'us-central1'
+  _AR_REPO: 'community-hero-repo'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
